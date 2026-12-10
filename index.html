@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>入社試験｜企業理念 穴埋めテスト</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .blank-slot {
+      min-width: 7.5rem;
+      transition: all 0.15s ease;
+    }
+    .blank-slot:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+    }
+    @media (max-width: 640px) {
+      .blank-slot {
+        min-width: 6.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Header -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-2">
+            <span>入社試験</span>
+            <span class="text-indigo-300">•</span>
+            <span>全6問</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">経営理念・行動指針 穴埋めテスト</h1>
+          <p class="text-sm text-slate-600 mt-1">
+            ２．以下の文章の空欄に、選択肢から該当する言葉を選択し、記入しなさい。
+          </p>
+        </div>
+        <div class="flex items-center gap-3 self-start sm:self-center">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-center">
+            <div class="text-[11px] font-medium text-slate-500">経過時間</div>
+            <div id="timerDisplay" class="text-base font-bold text-slate-800 tabular-nums">00:00</div>
+          </div>
+          <button id="timerToggleBtn" type="button" class="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            一時停止
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-5 pt-4 border-t border-slate-100">
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+          <span id="progressLabel">回答状況: 0 / 6 問</span>
+          <span id="progressPercent" class="tabular-nums text-indigo-600 font-semibold">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Score Banner (Hidden until graded) -->
+    <section id="resultBanner" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div id="scoreBadge" class="w-16 h-16 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0">
+            <span id="scoreNum" class="text-2xl leading-none tabular-nums">0</span>
+            <span class="text-[11px] opacity-80 mt-0.5">/ 6</span>
+          </div>
+          <div>
+            <h2 id="resultTitle" class="text-lg font-bold text-slate-900">採点結果</h2>
+            <p id="resultMessage" class="text-sm text-slate-600 mt-0.5"></p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copyResultBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            結果をコピー
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div class="text-xs sm:text-sm font-medium text-slate-600">
+        空欄をクリックして選択状態にし、下の語群から言葉を選んでください。
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleAnswersBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+          解答を表示
+        </button>
+        <button id="resetBtn" type="button" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition">
+          やり直す
+        </button>
+        <button id="gradeBtn" type="button" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+          採点する
+        </button>
+      </div>
+    </div>
+
+    <!-- Passage Card -->
+    <main class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 mb-5">
+      <div id="sentenceContainer" class="text-[15px] sm:text-lg leading-[2.6] sm:leading-[2.8] text-slate-800">
+        <!-- Generated by JS -->
+      </div>
+    </main>
+
+    <!-- Word Bank Card -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-3 border-b border-slate-100">
+        <h2 class="text-sm font-bold text-slate-900">選択肢（語群）</h2>
+        <span class="text-xs text-slate-500">※ 1つは使用しないダミー語句です</span>
+      </div>
+      <div id="wordBank" class="flex flex-wrap gap-2.5">
+        <!-- Generated by JS -->
+      </div>
+    </section>
+
+    <!-- Bottom Action Bar -->
+    <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 px-1">
+      <p>※ 入力済みの空欄を再度クリックすると選択を解除できます。</p>
+      <button id="bottomGradeBtn" type="button" class="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
+        採点する
+      </button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px] p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-6">
+      <h3 class="text-lg font-bold text-slate-900">テストをやり直しますか？</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        入力したすべての回答と採点結果がリセットされ、タイマーが 00:00 に戻ります。
+      </p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition">
+          キャンセル
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700 transition">
+          リセットする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg transition-opacity duration-200"></div>
+
+  <script>
+    const SENTENCE_PARTS = [
+      { type: "text", content: "私たちは、" },
+      { type: "blank", id: 0, answer: "プロ意識" },
+      { type: "text", content: "に徹し、常に" },
+      { type: "blank", id: 1, answer: "自己啓発" },
+      { type: "text", content: "に努め、より高度の" },
+      { type: "blank", id: 2, answer: "専門的知識" },
+      { type: "text", content: "を身につけ、その" },
+      { type: "blank", id: 3, answer: "言動" },
+      { type: "text", content: "を通して、関与先企業の" },
+      { type: "blank", id: 4, answer: "永続的発展" },
+      { type: "text", content: "に貢献するとともに、自己の" },
+      { type: "blank", id: 5, answer: "人間的成長" },
+      { type: "text", content: "を志向する。" }
+    ];
+
+    const INITIAL_CHOICES = [
+      "自己啓発",
+      "専門的知識",
+      "プロ意識",
+      "地域社会",
+      "言動",
+      "人間的成長",
+      "永続的発展"
+    ];
+
+    const BLANKS = SENTENCE_PARTS.filter(p => p.type === "blank");
+
+    const state = {
+      userAnswers: [null, null, null, null, null, null],
+      activeSlotIndex: 0,
+      graded: false,
+      showAnswers: false,
+      shuffledChoices: [],
+      seconds: 0,
+      timerRunning: true,
+      timerId: null
+    };
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timerId = setInterval(() => {
+        if (state.timerRunning) {
+          state.seconds += 1;
+          document.getElementById("timerDisplay").textContent = formatTime(state.seconds);
+        }
+      }, 1000);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2400);
+    }
+
+    function updateProgress() {
+      const answered = state.userAnswers.filter(v => v !== null).length;
+      const total = BLANKS.length;
+      const pct = Math.round((answered / total) * 100);
+      document.getElementById("progressLabel").textContent = `回答状況: ${answered} / ${total} 問`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function renderSentence() {
+      const container = document.getElementById("sentenceContainer");
+      container.innerHTML = "";
+
+      SENTENCE_PARTS.forEach(part => {
+        if (part.type === "text") {
+          container.appendChild(document.createTextNode(part.content));
+        } else if (part.type === "blank") {
+          const idx = part.id;
+          const currentVal = state.userAnswers[idx];
+          const isActive = !state.graded && state.activeSlotIndex === idx;
+          const isCorrect = currentVal === part.answer;
+
+          const wrapper = document.createElement("span");
+          wrapper.className = "inline-flex items-baseline flex-wrap gap-1 mx-1";
+
+          const parenOpen = document.createElement("span");
+          parenOpen.className = "text-slate-400 text-sm select-none";
+          parenOpen.textContent = "（";
+          wrapper.appendChild(parenOpen);
+
+          const numBadge = document.createElement("span");
+          numBadge.className = "text-[11px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded select-none";
+          numBadge.textContent = idx + 1;
+          wrapper.appendChild(numBadge);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.addEventListener("click", () => handleSlotClick(idx));
+
+          let slotStyle = "blank-slot inline-flex items-center justify-center px-3 py-1 text-sm sm:text-base rounded-lg border leading-normal select-none ";
+          if (state.graded) {
+            if (isCorrect) {
+              slotStyle += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+            } else {
+              slotStyle += "border-rose-400 bg-rose-50 text-rose-900 font-medium";
+            }
+          } else if (isActive) {
+            slotStyle += currentVal
+              ? "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold ring-2 ring-indigo-500/20"
+              : "border-indigo-500 bg-indigo-50/60 text-indigo-600 ring-2 ring-indigo-500/20";
+          } else if (currentVal) {
+            slotStyle += "border-slate-400 bg-slate-50 text-slate-900 font-semibold hover:border-indigo-400";
+          } else {
+            slotStyle += "border-dashed border-slate-300 bg-white text-slate-400 hover:border-slate-400";
+          }
+
+          btn.className = slotStyle;
+          btn.textContent = currentVal ? currentVal : "選択してください";
+          wrapper.appendChild(btn);
+
+          const parenClose = document.createElement("span");
+          parenClose.className = "text-slate-400 text-sm select-none";
+          parenClose.textContent = "）";
+          wrapper.appendChild(parenClose);
+
+          if (state.graded || state.showAnswers) {
+            const badge = document.createElement("span");
+            if (state.graded) {
+              badge.className = isCorrect
+                ? "text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md"
+                : "text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md";
+              badge.textContent = isCorrect ? "✓ 正解" : `✗ 正解: ${part.answer}`;
+            } else {
+              badge.className = "text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md";
+              badge.textContent = `答: ${part.answer}`;
+            }
+            wrapper.appendChild(badge);
+          }
+
+          container.appendChild(wrapper);
+        }
+      });
+    }
+
+    function renderWordBank() {
+      const bank = document.getElementById("wordBank");
+      bank.innerHTML = "";
+
+      state.shuffledChoices.forEach(word => {
+        const isUsed = state.userAnswers.includes(word);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isUsed || state.graded;
+        btn.addEventListener("click", () => handleWordSelect(word));
+
+        let btnClass = "px-4 py-2 text-sm font-semibold rounded-xl border transition select-none ";
+        if (isUsed) {
+          btnClass += "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed line-through";
+        } else if (state.graded) {
+          btnClass += "border-slate-200 bg-slate-50 text-slate-400 cursor-default";
+        } else {
+          btnClass += "border-slate-300 bg-white text-slate-800 hover:border-indigo-500 hover:bg-indigo-50 hover:text-indigo-700 shadow-xs cursor-pointer";
+        }
+
+        btn.className = btnClass;
+        btn.textContent = word;
+        bank.appendChild(btn);
+      });
+    }
+
+    function handleSlotClick(idx) {
+      if (state.graded) return;
+
+      if (state.userAnswers[idx] !== null) {
+        state.userAnswers[idx] = null;
+        state.activeSlotIndex = idx;
+        renderSentence();
+        renderWordBank();
+        updateProgress();
+      } else {
+        state.activeSlotIndex = idx;
+        renderSentence();
+      }
+    }
+
+    function handleWordSelect(word) {
+      if (state.graded) return;
+
+      let targetIdx = state.activeSlotIndex;
+      if (targetIdx === null || state.userAnswers[targetIdx] !== null) {
+        targetIdx = state.userAnswers.findIndex(v => v === null);
+      }
+
+      if (targetIdx !== -1) {
+        state.userAnswers[targetIdx] = word;
+        const nextEmpty = state.userAnswers.findIndex(v => v === null);
+        state.activeSlotIndex = nextEmpty !== -1 ? nextEmpty : null;
+
+        renderSentence();
+        renderWordBank();
+        updateProgress();
+      }
+    }
+
+    function gradeTest() {
+      if (state.userAnswers.includes(null)) {
+        showToast("すべての空欄を選択してから採点してください");
+        state.activeSlotIndex = state.userAnswers.findIndex(v => v === null);
+        renderSentence();
+        return;
+      }
+
+      state.graded = true;
+      state.activeSlotIndex = null;
+      state.timerRunning = false;
+      document.getElementById("timerToggleBtn").textContent = "再開";
+
+      const score = BLANKS.filter(b => state.userAnswers[b.id] === b.answer).length;
+      const total = BLANKS.length;
+      const pct = Math.round((score / total) * 100);
+
+      const banner = document.getElementById("resultBanner");
+      const badge = document.getElementById("scoreBadge");
+      const scoreNum = document.getElementById("scoreNum");
+      const title = document.getElementById("resultTitle");
+      const message = document.getElementById("resultMessage");
+
+      banner.classList.remove("hidden");
+      scoreNum.textContent = score;
+
+      if (pct === 100) {
+        badge.className = "w-16 h-16 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-emerald-100 text-emerald-800";
+        title.textContent = `全問正解です！（${pct}%）`;
+        message.textContent = `所要時間 ${formatTime(state.seconds)} で ${total}問中 ${score}問正解しました。`;
+      } else if (pct >= 67) {
+        badge.className = "w-16 h-16 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-indigo-100 text-indigo-800";
+        title.textContent = `合格ラインです（${pct}%）`;
+        message.textContent = `所要時間 ${formatTime(state.seconds)} で ${total}問中 ${score}問正解。不正解の箇所を確認しましょう。`;
+      } else {
+        badge.className = "w-16 h-16 rounded-2xl flex flex-col items-center justify-center font-bold shrink-0 bg-amber-100 text-amber-800";
+        title.textContent = `もう少し復習しましょう（${pct}%）`;
+        message.textContent = `${total}問中 ${score}問正解（所要時間 ${formatTime(state.seconds)}）。正答を確認して再挑戦できます。`;
+      }
+
+      renderSentence();
+      renderWordBank();
+      banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function resetTest() {
+      state.shuffledChoices = [...INITIAL_CHOICES].sort(() => Math.random() - 0.5);
+      state.userAnswers = [null, null, null, null, null, null];
+      state.activeSlotIndex = 0;
+      state.graded = false;
+      state.showAnswers = false;
+      state.seconds = 0;
+      state.timerRunning = true;
+
+      document.getElementById("timerDisplay").textContent = "00:00";
+      document.getElementById("timerToggleBtn").textContent = "一時停止";
+      document.getElementById("toggleAnswersBtn").textContent = "解答を表示";
+      document.getElementById("resultBanner").classList.add("hidden");
+      document.getElementById("resetModal").classList.add("hidden");
+
+      updateProgress();
+      renderSentence();
+      renderWordBank();
+    }
+
+    function copyResults() {
+      const score = BLANKS.filter(b => state.userAnswers[b.id] === b.answer).length;
+      const lines = [
+        `【入社試験 経営理念・行動指針 穴埋めテスト 結果】`,
+        `スコア: ${score} / ${BLANKS.length} 問正解 (${Math.round((score / BLANKS.length) * 100)}%)`,
+        `所要時間: ${formatTime(state.seconds)}`,
+        ``
+      ];
+      BLANKS.forEach(b => {
+        const u = state.userAnswers[b.id] || "未回答";
+        const ok = u === b.answer;
+        lines.push(`(${b.id + 1}) 回答: ${u} [${ok ? "正解" : "不正解 / 正答: " + b.answer}]`);
+      });
+      const text = lines.join("\n");
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("採点結果をコピーしました");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Event bindings
+    document.getElementById("gradeBtn").addEventListener("click", gradeTest);
+    document.getElementById("bottomGradeBtn").addEventListener("click", gradeTest);
+
+    document.getElementById("toggleAnswersBtn").addEventListener("click", () => {
+      state.showAnswers = !state.showAnswers;
+      document.getElementById("toggleAnswersBtn").textContent = state.showAnswers ? "解答を隠す" : "解答を表示";
+      renderSentence();
+    });
+
+    document.getElementById("timerToggleBtn").addEventListener("click", () => {
+      state.timerRunning = !state.timerRunning;
+      document.getElementById("timerToggleBtn").textContent = state.timerRunning ? "一時停止" : "再開";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("hidden");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.add("hidden");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      resetTest();
+      showToast("テストをリセットしました");
+    });
+
+    document.getElementById("copyResultBtn").addEventListener("click", copyResults);
+
+    // Init
+    window.addEventListener("load", () => {
+      resetTest();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
